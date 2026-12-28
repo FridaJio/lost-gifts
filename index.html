@@ -2,8 +2,15 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>У пошуках загублених подарунків</title>
 <meta name="claude:search" content="A cozy 3D Christmas walking game for phones, in Ukrainian and English, with large text and no time limit. Santa drops wrapped presents over a snowy night street in Bay Ridge while neighbours put out old things before New Year, and the player strolls freely along decorated avenues to the pier with a small black dog, meets neighbours and chooses which curbside finds to take home. Street treasure hunt, collecting game, holiday gift.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Yeseva+One&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1740">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Подарунки">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="vendor/fonts.css">
 <style>
 :root{color-scheme:light;--ink:#2a1430;--paper:#fffaf2;--red:#b3202e;--plum:#4a2a55;--fs:clamp(20px,5.3vw,24px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -13,13 +20,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 button{font:700 var(--fs)/1.15 Commissioner,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--plum);border-radius:18px;min-height:64px;padding:10px 12px;width:100%;cursor:pointer;touch-action:manipulation}
 button.main{background:var(--red);border-color:var(--red);color:#fff}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #ffd35a;outline-offset:2px}button:disabled{opacity:.75}
-#menu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:16px;padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));overflow-y:auto;background:linear-gradient(#1b1740e6,#1b174000 42%,#1b174000 52%,#2a1430d9)}
+#menu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:16px;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow-y:auto;background:linear-gradient(#1b1740e6,#1b174000 42%,#1b174000 52%,#2a1430d9)}
 #menu>div{width:100%;max-width:460px}.langs{display:flex;gap:10px;margin-bottom:18px}.langs button{flex:auto;min-height:54px;padding:6px 8px;font-size:clamp(18px,4.9vw,22px);border-color:#fff;background:#2a1430aa;color:#fff}.langs [aria-pressed=true]{background:#fff;color:var(--ink)}
 h1{color:#fff;font-size:clamp(38px,11vw,56px);text-align:center;text-shadow:0 3px 14px #150f33}.sub{color:#fff;text-align:center;margin:8px 0 0;font-weight:600;text-shadow:0 2px 8px #150f33}
 .acts{display:grid;gap:12px;grid-template-columns:1fr 1fr}.acts #go{grid-column:1/-1;min-height:78px;font-size:clamp(23px,6.2vw,28px)}
-#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}#hud button{pointer-events:auto;width:auto;white-space:nowrap;min-height:56px;padding:6px clamp(9px,3vw,16px);font-size:clamp(18px,5vw,23px);background:var(--paper);box-shadow:0 3px 12px #1b174066}
+#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;gap:10px;justify-content:space-between;pointer-events:none}#hud button{pointer-events:auto;width:auto;white-space:nowrap;min-height:56px;padding:6px clamp(9px,3vw,16px);font-size:clamp(18px,5vw,23px);background:var(--paper);box-shadow:0 3px 12px #1b174066}
 .snd{width:58px!important;flex:none!important;padding:0!important;display:grid;place-items:center}.snd svg{width:32px;height:32px}.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
-#pad{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;padding:0 12px;pointer-events:none}#pad button{pointer-events:auto}#near{width:auto;max-width:min(520px,100%);box-shadow:0 6px 22px #150f3399;min-height:70px;padding:10px 24px}
+#pad{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}#pad button{pointer-events:auto}#near{width:auto;max-width:min(520px,100%);box-shadow:0 6px 22px #150f3399;min-height:70px;padding:10px 24px}
 .keys{display:flex;gap:14px}.keys button{width:88px;height:84px;padding:0;background:#fffaf2e6;border-radius:26px;display:grid;place-items:center;touch-action:none;-webkit-touch-callout:none}.keys #kF{width:104px}.keys svg{width:50px;height:50px;fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.keys .on{background:#ffd35a;transform:translateY(2px)}
 #sheet .bk{position:sticky;top:0;z-index:2;width:auto;justify-self:start;background:var(--plum);color:#fff;min-height:56px;padding:6px 22px}#sheet h3{margin:4px 0 0;font-size:1.1em}#sheet svg{width:100%;border-radius:18px;display:block}#sheet svg text{font:700 12px Commissioner,sans-serif;fill:#2a1430}
 #card{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));max-height:calc(100% - 84px);overflow-y:auto;display:flex;flex-direction:column;background:var(--paper);border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 34px #150f3399}
@@ -27,15 +34,18 @@ h1{color:#fff;font-size:clamp(38px,11vw,56px);text-align:center;text-shadow:0 3p
 #toast,#cap{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);text-align:center;color:#fff;background:#2a1430d9;border-radius:16px;padding:10px 18px;font-weight:600;opacity:0;transition:opacity .4s;pointer-events:none}#toast{top:calc(max(10px,env(safe-area-inset-top)) + 136px)}#walB{position:absolute;right:0;top:66px;display:flex;align-items:center;gap:8px}#walB svg{width:32px;height:32px}#walB span{display:grid;line-height:1.05;text-align:left}#walB small{font-size:15px;font-weight:600}#walS:empty{display:none}#hud #rideB{position:absolute;left:0;top:66px;background:#1f8a5c;color:#fff;font-weight:700}#chip{position:absolute;left:0;top:70px;max-width:52%;background:#ffe3a6;color:#2a1430;font-weight:700;font-size:18px;line-height:1.15;border-radius:14px;padding:8px 12px;opacity:0;transition:opacity .3s;box-shadow:0 3px 12px #1b174066}#chip.on{opacity:1}#walB.up{animation:up .5s}@keyframes up{40%{transform:scale(1.22);background:#ffe3a6}}#cap{bottom:110px}#toast.on,#cap.on{opacity:1}
 #skip{position:absolute;right:14px;bottom:max(16px,env(safe-area-inset-bottom));width:auto}
 #fade{position:absolute;inset:0;background:#1b1740;opacity:0;transition:opacity .5s;pointer-events:none}#fade.on{opacity:1}
-#sheet{position:absolute;inset:0;overflow-y:auto;background:var(--paper);padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}#sheet .in{max-width:620px;margin:auto;display:grid;gap:14px}#sheet h2{outline:0}#sheet p{margin:0}
+#sheet{position:absolute;inset:0;overflow-y:auto;background:var(--paper);padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}#sheet .in{max-width:620px;margin:auto;display:grid;gap:14px}#sheet h2{outline:0}#sheet p{margin:0}
 .list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:14px;text-align:left;background:#f1e6ee;border-radius:18px;padding:8px 14px;font-weight:700}.row img,.row i{width:76px;height:76px;flex:none}small{display:block;font-size:.88em;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.grid div{background:#f1e6ee;border-radius:18px;padding:10px;text-align:center;font-size:.86em;font-weight:600;line-height:1.2;overflow-wrap:break-word}.grid img{width:100px;height:100px;display:block;margin:auto}.grid i{display:grid;place-items:center;height:100px;font:400 54px "Yeseva One",serif;color:var(--plum)}.grid .no{background:#e6dce9}.grid .rare{background:#cfeadb}
 .big{font:400 clamp(44px,13vw,64px)/1 "Yeseva One",Georgia,serif;color:var(--red)}.rec{font-weight:700;color:#7a1a4a}ul{margin:0;padding:0}.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px solid #e6dce9}.how{padding-left:1.1em}.how li{margin-bottom:12px}
 #card.many .btns button{font-size:17px;padding-left:4px;padding-right:4px}
-@media(max-height:560px) and (orientation:landscape){#pad{grid-template-columns:1fr auto;align-items:end;justify-items:end}#pad .keys{grid-column:2}#near{grid-column:1;grid-row:1;justify-self:start}.keys button{height:70px}#acts.p{grid-template-columns:1fr 1fr}#card{left:auto;right:10px;transform:none;width:min(460px,60%);max-height:calc(100% - 20px)}h1{font-size:34px}.langs{margin-bottom:8px}#menu{gap:8px}.acts{grid-template-columns:2fr 1fr 1fr}.acts #go{grid-column:auto;min-height:64px;font-size:var(--fs)}}
+@media(max-height:560px) and (orientation:landscape){#pad{grid-template-columns:1fr auto;align-items:end;justify-items:end}#pad .keys{grid-column:2}#near{grid-column:1;grid-row:1;justify-self:start}.keys button{height:70px}#acts.p{grid-template-columns:1fr 1fr}#card{left:auto;right:max(10px,env(safe-area-inset-right));transform:none;width:min(460px,60%);max-height:calc(100% - 20px)}h1{font-size:34px}.langs{margin-bottom:8px}#menu{gap:8px}.acts{grid-template-columns:2fr 1fr 1fr}.acts #go{grid-column:auto;min-height:64px;font-size:var(--fs)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .one{display:grid;place-items:center}.one img{width:190px;height:190px}
 #rideB:not([hidden])~#chip{top:126px}#stage:has(#rideB:not([hidden])) #toast{top:calc(max(10px,env(safe-area-inset-top)) + 176px)}
+.acts #ins{grid-column:1/-1;background:#ffe3a6}
+.ins{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ins li{display:flex;align-items:center;gap:14px;background:#f1e6ee;border-radius:18px;padding:12px 14px}.ins span{display:grid;gap:8px;flex:none}.ic{width:54px!important;height:54px;padding:8px;background:#fff;border-radius:14px!important;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;color:var(--plum)}
+@media(display-mode:standalone){html,body{height:100vh}}
 </style></head><body>
 <main id="stage">
 <canvas id="c" aria-label="Bay Ridge"></canvas>
@@ -46,10 +56,10 @@ h1{color:#fff;font-size:clamp(38px,11vw,56px);text-align:center;text-shadow:0 3p
 <button id="skip" hidden></button>
 <section id="menu"><div><div class="langs"><button id="l0" lang="uk">Українська</button><button id="l1" lang="en">English</button><button class="snd"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><path class="w" d="M22 11q4 5 0 10M26 7q7 9 0 18"/><path class="x" d="M22 12l7 8M29 12l-7 8"/></svg></button></div>
 <h1 id="ttl">У пошуках загублених подарунків</h1><p class="sub" id="plc">Бей-Ридж, Бруклін</p></div>
-<div><p class="sub" id="rec" style="margin-bottom:12px"></p><div class="acts" id="acts"><button id="go" class="main" disabled>Засвічуємо ліхтарі…</button><button id="fin" hidden></button><button id="neu" hidden></button><button id="col">Наша колекція</button><button id="how">Як грати</button></div></div></section>
+<div><p class="sub" id="rec" style="margin-bottom:12px"></p><div class="acts" id="acts"><button id="go" class="main" disabled>Засвічуємо ліхтарі…</button><button id="fin" hidden></button><button id="neu" hidden></button><button id="ins" hidden></button><button id="col">Наша колекція</button><button id="how">Як грати</button></div></div></section>
 <section id="sheet" role="dialog" aria-modal="true" hidden></section>
 <div id="fade"></div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="data.js"></script><script src="models.js"></script><script src="attic.js"></script><script src="world.js"></script><script src="audio.js"></script><script src="game.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script><script src="models.js"></script><script src="attic.js"></script><script src="world.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="game.js"></script>
 </body></html>
